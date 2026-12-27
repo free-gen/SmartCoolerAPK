@@ -1,0 +1,8 @@
+iro.js v5.5.2 by James Daniel
+License: Mozilla Public License 2.0 (MPL-2.0)
+Source: https://github.com/jaames/iro.js
+License text: https://github.com/jaames/iro.js/blob/master/LICENSE.txt
+Distributed file: dist/iro.min.js (Git blob SHA-1 2d203219cd61d97d85491acda9e2d885a2e5931d)
+
+The build downloads iro.min.js once, verifies the exact upstream blob hash, and
+bundles it inside the APK. The phone never downloads scripts at runtime.

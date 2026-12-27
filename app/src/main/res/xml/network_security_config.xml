@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- ESP32 работает по HTTP, а IP неизвестен до обнаружения устройства. -->
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

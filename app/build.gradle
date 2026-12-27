@@ -1,0 +1,106 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Passwords are read from the local PowerShell session, never stored in this repo.
+def signingStorePassword = System.getenv('SC_STORE_PASS') ?: ''
+def signingKeyPassword = System.getenv('SC_KEY_PASS') ?: signingStorePassword
+def keyStore = System.getenv('SC_KEYSTORE_PATH') ?: rootProject.file('smartcooler-release.jks').absolutePath
+
+def isReleaseTask = gradle.startParameter.taskNames.any { it.toLowerCase().contains('release') }
+if (isReleaseTask && (!signingStorePassword || !signingKeyPassword)) {
+    throw new GradleException('Release signing password missing. Use build-release.bat.')
+}
+
+android {
+    namespace 'io.freegen.smartcooler'
+    compileSdk 34
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    defaultConfig {
+        applicationId 'io.freegen.smartcooler'
+        minSdk 26
+        targetSdk 34
+        versionCode 23
+        versionName '1.0.0'
+    }
+
+    signingConfigs {
+        release {
+            storeFile file(keyStore)
+            storePassword signingStorePassword
+            keyAlias 'smartcooler'
+            keyPassword signingKeyPassword
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// Native UI strings and names contain Unicode; keep builds independent of Windows codepage.
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+// iro.js v5.5.2 is bundled as an APK asset for offline Smart Cooler AP operation.
+// Fetch it only for the first build if the source asset is not already present.
+// The Git blob hash pins the exact reviewed upstream file (not an arbitrary CDN version).
+def iroJsAsset = file('src/main/assets/iro.min.js')
+def iroExpectedBlobSha = '2d203219cd61d97d85491acda9e2d885a2e5931d'
+def iroGitBlobSha = { byte[] bytes ->
+    def digest = java.security.MessageDigest.getInstance('SHA-1')
+    digest.update(("blob ${bytes.length}").getBytes('UTF-8'))
+    digest.update((byte) 0)
+    digest.update(bytes)
+    digest.digest().encodeHex().toString()
+}
+
+tasks.register('ensureIroJs') {
+    outputs.file(iroJsAsset)
+    doLast {
+        if (iroJsAsset.exists()) {
+            if (iroGitBlobSha(iroJsAsset.bytes) != iroExpectedBlobSha) {
+                throw new GradleException('iro.min.js has changed. Restore the official iro.js v5.5.2 file.')
+            }
+            return
+        }
+        def source = 'https://raw.githubusercontent.com/jaames/iro.js/master/dist/iro.min.js'
+        byte[] data
+        try {
+            def connection = new URL(source).openConnection()
+            connection.connectTimeout = 15000
+            connection.readTimeout = 15000
+            connection.setRequestProperty('User-Agent', 'SmartCooler-Android-build')
+            connection.inputStream.withCloseable { stream -> data = stream.bytes }
+        } catch (Exception error) {
+            throw new GradleException('Cannot fetch iro.js for the first build. Connect the build PC to the Internet, or copy the official dist/iro.min.js into app/src/main/assets/.', error)
+        }
+        if (iroGitBlobSha(data) != iroExpectedBlobSha) {
+            throw new GradleException('Downloaded iro.js differs from pinned v5.5.2. File not installed.')
+        }
+        iroJsAsset.parentFile.mkdirs()
+        iroJsAsset.bytes = data
+        logger.lifecycle('Downloaded and verified offline iro.js v5.5.2 APK asset')
+    }
+}
+
+// AGP 8.x checks task dependencies for generated assets. Android's asset merge
+// and lint/model tasks all read src/main/assets, so they must depend on the
+// local iro.js download/verification task before accessing that directory.
+tasks.configureEach {
+    if (name == 'mergeDebugAssets' || name == 'mergeReleaseAssets'
+            || name.startsWith('lint') || name.contains('Lint')) {
+        dependsOn('ensureIroJs')
+    }
+}

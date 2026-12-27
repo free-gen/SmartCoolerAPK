@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="sc_bg_fill">#15171B</color>
+    <color name="sc_bg_gradient_mid">#252930</color>
+    <color name="sc_control_fill">#343A44</color>
+    <color name="sc_switch_fill">#3FFFFFFF</color>
+    <color name="sc_mode_selector_fill">#030404</color>
+    <color name="sc_mode_selector_pill">#2c2d33</color>
+    <color name="sc_accent">#47B2FF</color>
+    <color name="sc_text_primary">#FFFFFF</color>
+    <color name="sc_text_secondary">#B2B2B2</color>
+    <color name="sc_border_color">#20FFFFFF</color>
+
+    <style name="Theme.SmartCooler" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">@color/sc_accent</item>
+        <item name="android:textColorPrimary">@color/sc_text_primary</item>
+        <item name="android:textColorSecondary">@color/sc_text_secondary</item>
+        <item name="android:textColorHint">@color/sc_text_secondary</item>
+        <item name="android:editTextColor">@color/sc_text_primary</item>
+        <item name="android:colorControlNormal">@color/sc_text_secondary</item>
+        <item name="android:colorControlActivated">@color/sc_accent</item>
+        <item name="android:colorControlHighlight">@color/sc_switch_fill</item>
+        <item name="android:windowBackground">@color/sc_bg_fill</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:navigationBarColor">@color/sc_bg_fill</item>
+    </style>
+
+    <style name="SmartCoolerDialogTheme" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="android:windowBackground">@drawable/bg_smartcooler_dialog</item>
+        <item name="android:textColorPrimary">@color/sc_text_primary</item>
+        <item name="android:textColorSecondary">@color/sc_text_secondary</item>
+        <item name="android:textColorHint">@color/sc_text_secondary</item>
+        <item name="android:editTextColor">@color/sc_text_primary</item>
+        <item name="android:colorAccent">@color/sc_accent</item>
+        <item name="android:colorControlNormal">@color/sc_text_secondary</item>
+        <item name="android:colorControlActivated">@color/sc_accent</item>
+        <item name="android:colorControlHighlight">@color/sc_switch_fill</item>
+        <item name="android:fontFamily">sans</item>
+    </style>
+</resources>
