@@ -2,26 +2,31 @@
 
 [![Latest Release](https://img.shields.io/github/v/release/free-gen/SmartCoolerAPK?label=Download%20APK&style=flat-square)](https://github.com/free-gen/SmartCoolerAPK/releases/latest/download/SmartCooler.apk)
 
-A lightweight Android application for monitoring and controlling the **PS5 Smart Cooler** based on ESP32.
-
-The app provides fullscreen access to the Smart Cooler web interface directly from your phone, without requiring a browser.
+A lightweight Android application for controlling and monitoring Smart Cooler ESP32 devices.
 
 ### Features
 
-- Automatic device discovery over local Wi-Fi.
+- Automatic Smart Cooler discovery on local Wi-Fi networks.
 - Manual connection by IP address.
-- Support for multiple Smart Cooler devices.
-- Choice of web interface: Main UI, Main UI v2, or Web App.
-- Automatic reconnection to saved devices.
-- Update notifications via GitHub Releases.
-- Optional diagnostic reporting.
+- Support for the original, V2 and V3 web interfaces.
+- Automatic reconnection and WebView recovery.
+- Local diagnostic logs and network scan reports.
+- GitHub release update checks.
 
-### How it works
+### Requirements
 
-Connect your phone to the same Wi-Fi network as your Smart Cooler, open the app, and select your device. The web interface is loaded directly from the ESP32.
+Android 10 or later. A compatible Smart Cooler ESP32 device connected to the same local network.
 
-No cloud connection is required to control the device.
+### Installation
 
-### Download
+Download the latest `SmartCooler.apk` from [Releases](https://github.com/free-gen/SmartCoolerAPK/releases/latest) and install it on your Android device.
 
-Get the latest APK from [GitHub Releases](https://github.com/free-gen/SmartCoolerAPK/releases/latest).
+### Development
+
+The application is written in Java and uses Android WebView. Building requires JDK 17, Android SDK and Gradle.
+
+### Project status
+
+**Final release — v1.0.0.**
+
+Development and official support have been discontinued. The source code is provided as-is for anyone who wishes to maintain or modify the application.
